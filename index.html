@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Это временно - Визуальные макеты</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DaerJoe+UNCAGE&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1E3A8A;
+            --primary-light: #3B82F6;
+            --primary-lighter: #93C5FD;
+            --primary-lightest: #BFDBFE;
+            --accent: #7C6BA8;
+            --background: #FFFFFF;
+            --foreground: #1F2937;
+            --muted: #9CA3AF;
+            --border: #E5E7EB;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 50;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) to var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo-text h1 {
+            font-family: 'DaerJoe UNCAGE', sans-serif;
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        .tagline {
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: var(--foreground);
+            cursor: pointer;
+            font-size: 0.875rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        nav button:hover {
+            background-color: var(--primary-lightest);
+            color: var(--primary);
+        }
+
+        nav button.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h2 {
+            font-family: 'DaerJoe UNCAGE', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--muted);
+            margin-bottom: 2rem;
+        }
+
+        .divider {
+            width: 6rem;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) to var(--accent));
+            margin: 0 auto;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .card {
+            border: 2px solid transparent;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(135deg, var(--primary-lighter) to var(--primary-lightest));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 0.5rem;
+            background-color: var(--primary-lightest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-family: 'DaerJoe UNCAGE', sans-serif;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .card-description {
+            color: var(--muted);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--foreground);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-features li::before {
+            content: "●";
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1a2d6b;
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #6b5a99;
+        }
+
+        /* Design System */
+        .design-system {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.05) to transparent);
+            border: 2px solid var(--primary-lightest);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .design-system h3 {
+            font-family: 'DaerJoe UNCAGE', sans-serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .design-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .design-section h4 {
+            font-weight: 600;
+            color: var(--foreground);
+            margin-bottom: 1rem;
+        }
+
+        .color-palette {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .color-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-info p {
+            font-size: 0.875rem;
+        }
+
+        .color-info .label {
+            font-weight: 600;
+            color: var(--foreground);
+        }
+
+        .color-info .code {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-family: monospace;
+        }
+
+        /* Email Preview */
+        .email-preview {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+
+        .email-header {
+            background-color: var(--primary-lightest);
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .email-subject {
+            font-size: 0.875rem;
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .email-content {
+            padding: 2rem;
+        }
+
+        .email-greeting {
+            font-family: 'DaerJoe UNCAGE', sans-serif;
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .email-body {
+            color: var(--foreground);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .email-cta {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .email-cta:hover {
+            background-color: #1a2d6b;
+        }
+
+        /* Contest Section */
+        .contest-header {
+            background: linear-gradient(135deg, var(--primary-lightest) to var(--primary-lighter));
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(124, 107, 168, 0.2);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .contest-title {
+            font-family: 'DaerJoe UNCAGE', sans-serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .contest-subtitle {
+            color: var(--muted);
+            font-size: 1.125rem;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-card h2 {
+            font-family: 'DaerJoe UNCAGE', sans-serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        .steps {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .step {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            font-weight: 600;
+            color: var(--foreground);
+            margin-bottom: 0.25rem;
+        }
+
+        .step-content p {
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        /* Prizes Grid */
+        .prizes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .prize-card {
+            background: linear-gradient(135deg, var(--primary-lightest) to var(--primary-lighter));
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+        }
+
+        .prize-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .prize-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .prize-description {
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 1.75rem;
+            }
+
+            .contest-title {
+                font-size: 1.5rem;
+            }
+
+            nav {
+                gap: 0.5rem;
+            }
+
+            nav button {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.75rem;
+            }
+
+            .design-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🎧</div>
+                    <div class="logo-text">
+                        <h1>Это временно</h1>
+                        <p>Визуальные макеты</p>
+                    </div>
+                </div>
+                <div class="tagline">Подкаст о ментальном здоровье студентов СПбГУТ</div>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-page="home">Главная</button>
+                <button class="nav-btn" data-page="welcome">Welcome Email</button>
+                <button class="nav-btn" data-page="contest">UGC Конкурс</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h2>Визуальные макеты для подкаста</h2>
+                <p>Исследуйте дизайн-концепции для приветственных писем и UGC-активации подкаста «Это временно»</p>
+                <div class="divider"></div>
+            </div>
+
+            <div class="cards-grid">
+                <!-- Welcome Email Card -->
+                <div class="card" onclick="showPage('welcome')">
+                    <div class="card-image">✉️</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-icon">📧</div>
+                            <div class="card-title">Welcome Email</div>
+                        </div>
+                        <p class="card-description">Макет приветственного письма для welcome-серии подкаста. Включает три письма с постепенным знакомством слушателей с проектом.</p>
+                        <ul class="card-features">
+                            <li>Email 1: Приветствие и знакомство</li>
+                            <li>Email 2: Рассказ о преимуществах</li>
+                            <li>Email 3: Призыв к действию</li>
+                        </ul>
+                        <button class="btn btn-primary">Просмотреть макет</button>
+                    </div>
+                </div>
+
+                <!-- UGC Contest Card -->
+                <div class="card" onclick="showPage('contest')">
+                    <div class="card-image">🏆</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-icon">🎯</div>
+                            <div class="card-title">UGC Конкурс</div>
+                        </div>
+                        <p class="card-description">Макет конкурса для сбора пользовательского контента. Студенты делятся своими историями о том, как подкаст помогает им.</p>
+                        <ul class="card-features">
+                            <li>Конкурс «Моя история»</li>
+                            <li>3 основных приза + бонусы</li>
+                            <li>Критерии оценки и правила</li>
+                        </ul>
+                        <button class="btn btn-primary">Просмотреть макет</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Design System -->
+            <div class="design-system">
+                <h3>🎨 Дизайн-система</h3>
+                <div class="design-grid">
+                    <!-- Color Palette -->
+                    <div class="design-section">
+                        <h4>Цветовая палитра</h4>
+                        <div class="color-palette">
+                            <div class="color-item">
+                                <div class="color-box" style="background-color: #1E3A8A;"></div>
+                                <div class="color-info">
+                                    <p class="label">Основной</p>
+                                    <p class="code">#1E3A8A Тёмный синий</p>
+                                </div>
+                            </div>
+                            <div class="color-item">
+                                <div class="color-box" style="background-color: #7C6BA8;"></div>
+                                <div class="color-info">
+                                    <p class="label">Акцент</p>
+                                    <p class="code">#7C6BA8 Лавандовый</p>
+                                </div>
+                            </div>
+                            <div class="color-item">
+                                <div class="color-box" style="background-color: #93C5FD;"></div>
+                                <div class="color-info">
+                                    <p class="label">Вспомогательный</p>
+                                    <p class="code">#93C5FD Светлый синий</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Typography -->
+                    <div class="design-section">
+                        <h4>Типография</h4>
+                        <div>
+                            <p style="margin-bottom: 1rem;">
+                                <strong>Заголовки</strong><br>
+                                <span style="font-family: 'DaerJoe UNCAGE', sans-serif; font-size: 1.25rem;">DaerJoe UNCAGE</span>
+                            </p>
+                            <p style="margin-bottom: 1rem;">
+                                <strong>Основной текст</strong><br>
+                                <span style="font-family: 'Inter', sans-serif;">Inter Regular</span>
+                            </p>
+                            <p>
+                                <strong>Вспомогательный</strong><br>
+                                <span style="font-family: 'Inter', sans-serif; font-weight: 500;">Inter Medium</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Design Principles -->
+                    <div class="design-section">
+                        <h4>Принципы дизайна</h4>
+                        <ul style="list-style: none;">
+                            <li style="margin-bottom: 0.5rem;">✓ Открытость и доступность</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Эмоциональная поддержка</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Ясность коммуникации</li>
+                            <li>✓ Аутентичность</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Welcome Email Page -->
+        <div id="welcome" class="page">
+            <div class="hero">
+                <h2>Welcome Email Series</h2>
+                <p>Серия из трёх приветственных писем для новых слушателей</p>
+                <div class="divider"></div>
+            </div>
+
+            <!-- Email 1 -->
+            <div class="email-preview">
+                <div class="email-header">
+                    <div class="email-subject">EMAIL 1: ПРИВЕТСТВИЕ И ЗНАКОМСТВО</div>
+                    <p style="color: var(--muted); font-size: 0.875rem;"><strong>Тема:</strong> Добро пожаловать в сообщество «Это временно»!</p>
+                </div>
+                <div class="email-content">
+                    <div class="email-greeting">Привет, [Имя]!</div>
+                    <p class="email-body">Добро пожаловать в сообщество подкаста «Это временно»</p>
+                    <p class="email-body">Мы рады, что ты присоединился к нам. Наш подкаст создан для студентов СПбГУТ, которые хотят разобраться в себе и понять, что они не одиноки в своих переживаниях.</p>
+                    <p class="email-body">В каждом выпуске мы обсуждаем актуальные темы ментального здоровья, делимся историями и даём практические советы.</p>
+                    <a href="#" class="email-cta">Слушать первый выпуск →</a>
+                </div>
+            </div>
+
+            <!-- Email 2 -->
+            <div class="email-preview">
+                <div class="email-header">
+                    <div class="email-subject">EMAIL 2: РАССКАЗ О ПРЕИМУЩЕСТВАХ</div>
+                    <p style="color: var(--muted); font-size: 0.875rem;"><strong>Тема:</strong> Почему «Это временно» может помочь тебе</p>
+                </div>
+                <div class="email-content">
+                    <div class="email-greeting">Привет снова, [Имя]!</div>
+                    <p class="email-body">Надеемся, тебе понравился первый выпуск. Хотим рассказать, почему наш подкаст особенный:</p>
+                    <p class="email-body">
+                        • <strong>Честные разговоры</strong> - мы не скрываем сложные темы<br>
+                        • <strong>Экспертные мнения</strong> - приглашаем профессионалов<br>
+                        • <strong>Реальные истории</strong> - слушаешь других студентов<br>
+                        • <strong>Практические советы</strong> - применяешь в жизни
+                    </p>
+                    <a href="#" class="email-cta">Смотреть все выпуски →</a>
+                </div>
+            </div>
+
+            <!-- Email 3 -->
+            <div class="email-preview">
+                <div class="email-header">
+                    <div class="email-subject">EMAIL 3: ПРИЗЫВ К ДЕЙСТВИЮ</div>
+                    <p style="color: var(--muted); font-size: 0.875rem;"><strong>Тема:</strong> Стань частью нашего сообщества</p>
+                </div>
+                <div class="email-content">
+                    <div class="email-greeting">Готов присоединиться полностью?</div>
+                    <p class="email-body">Мы запускаем специальный конкурс для наших слушателей. Поделись своей историей о том, как подкаст помогает тебе, и выигрывай призы!</p>
+                    <p class="email-body">Это отличная возможность быть услышанным и помочь другим студентам понять, что они не одиноки.</p>
+                    <a href="#" class="email-cta">Участвовать в конкурсе →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contest Page -->
+        <div id="contest" class="page">
+            <div class="contest-header">
+                <div class="badge">UGC АКТИВАЦИЯ</div>
+                <h1 class="contest-title">Конкурс «Моя история: как «Это временно» помогает мне»</h1>
+                <p class="contest-subtitle">Поделитесь своей историей и станьте частью нашего сообщества</p>
+            </div>
+
+            <!-- How to Participate -->
+            <div class="section-card">
+                <h2>Как принять участие?</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Подумай о своей истории</h3>
+                            <p>Вспомни, как подкаст помогал тебе в сложные моменты или вдохновлял на перемены</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Запиши видео или аудио (1-3 минуты)</h3>
+                            <p>Расскажи свою историю в естественной форме - это может быть видео, аудиозапись или текст</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Отправь нам</h3>
+                            <p>Загрузи файл через форму на нашем сайте или отправь на email podcast@etovremenno.ru</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Ждём результатов</h3>
+                            <p>Жюри оценит работы, и мы объявим победителей через неделю</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prizes -->
+            <div class="section-card">
+                <h2>🏆 Призы</h2>
+                <div class="prizes-grid">
+                    <div class="prize-card">
+                        <div class="prize-icon">🥇</div>
+                        <div class="prize-title">1 место</div>
+                        <div class="prize-description">AirPods Pro + упоминание в подкасте</div>
+                    </div>
+                    <div class="prize-card">
+                        <div class="prize-icon">🥈</div>
+                        <div class="prize-title">2 место</div>
+                        <div class="prize-description">Bluetooth колонка + мерч подкаста</div>
+                    </div>
+                    <div class="prize-card">
+                        <div class="prize-icon">🥉</div>
+                        <div class="prize-title">3 место</div>
+                        <div class="prize-description">Полный мерч подкаста</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evaluation Criteria -->
+            <div class="section-card" style="border-left: 4px solid var(--primary);">
+                <h2>Критерии оценки</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div>
+                        <h3 style="font-weight: 600; color: var(--primary); margin-bottom: 0.5rem;">Аутентичность</h3>
+                        <p style="color: var(--muted); font-size: 0.875rem;">История должна быть искренней и личной, рассказанной от сердца</p>
+                    </div>
+                    <div>
+                        <h3 style="font-weight: 600; color: var(--primary); margin-bottom: 0.5rem;">Влияние</h3>
+                        <p style="color: var(--muted); font-size: 0.875rem;">Насколько подкаст изменил твою жизнь или помог справиться с трудностями</p>
+                    </div>
+                    <div>
+                        <h3 style="font-weight: 600; color: var(--primary); margin-bottom: 0.5rem;">Креативность</h3>
+                        <p style="color: var(--muted); font-size: 0.875rem;">Оригинальный формат подачи и интересный способ рассказа</p>
+                    </div>
+                    <div>
+                        <h3 style="font-weight: 600; color: var(--primary); margin-bottom: 0.5rem;">Вдохновение</h3>
+                        <p style="color: var(--muted); font-size: 0.875rem;">Может ли твоя история помочь другим студентам</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div style="background: linear-gradient(135deg, rgba(30, 58, 138, 0.1) to rgba(124, 107, 168, 0.1)); border-radius: 1rem; padding: 2rem; text-align: center; border: 2px solid rgba(30, 58, 138, 0.2); margin-top: 2rem;">
+                <h2 style="font-family: 'DaerJoe UNCAGE', sans-serif; font-size: 1.5rem; color: var(--primary); margin-bottom: 1rem; font-weight: bold;">Готовы поделиться своей историей?</h2>
+                <p style="color: var(--foreground); margin-bottom: 1.5rem; max-width: 600px; margin-left: auto; margin-right: auto;">Ваша история может вдохновить других студентов и помочь им понять, что они не одиноки в своих переживаниях.</p>
+                <button class="btn btn-primary" style="max-width: 300px; margin: 0 auto;">Отправить работу</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Визуальные макеты для подкаста «Это временно» | СПбГУТ</p>
+        <p style="margin-top: 0.5rem;">Дизайн создан с использованием современного минимализма с эмоциональной теплотой</p>
+    </footer>
+
+    <script>
+        // Navigation
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const page = this.getAttribute('data-page');
+                showPage(page);
+                
+                // Update active button
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageName).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
